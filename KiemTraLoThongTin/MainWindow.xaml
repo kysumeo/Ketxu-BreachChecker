@@ -1,0 +1,385 @@
+﻿<Window x:Class="KiemTraLoThongTin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ketxu's Tools - Kiểm Tra Rò Rỉ Tài Khoản &amp; Mật Khẩu"
+        Height="760" Width="1180"
+        MinHeight="640" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        Icon="app.ico">
+
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="PrimaryBtn">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3B82F6"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#334155"/>
+                    <Setter Property="Foreground" Value="#94A3B8"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="SecondaryBtn" BasedOn="{StaticResource PrimaryBtn}">
+            <Setter Property="Background" Value="#334155"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#475569"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="ExportBtn" BasedOn="{StaticResource PrimaryBtn}">
+            <Setter Property="Background" Value="#047857"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#059669"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="StopBtn" BasedOn="{StaticResource PrimaryBtn}">
+            <Setter Property="Background" Value="#B91C1C"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#DC2626"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Border" Background="{TemplateBinding Background}" BorderBrush="#334155" BorderThickness="1,1,1,0" CornerRadius="6,6,0,0" Margin="0,0,4,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#2563EB"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="#1E293B"/>
+            <Setter Property="AlternatingRowBackground" Value="#172033"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#334155"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="RowHeight" Value="36"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#7F1D1D"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="KETXU'S TOOLS - KIỂM TRA AN TOÀN DỮ LIỆU CÁ NHÂN" 
+                           FontSize="20" FontWeight="Bold" Foreground="#38BDF8"/>
+                <TextBlock Text="Quét đơn lẻ hoặc hàng loạt Email &amp; Mật khẩu, xem chi tiết thời điểm lộ và xuất báo cáo log." 
+                           FontSize="12.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- MAIN TABS -->
+        <TabControl Grid.Row="1" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" Padding="12">
+
+            <!-- TAB 1: KIỂM TRA EMAIL (ĐƠN LẺ & HÀNG LOẠT) -->
+            <TabItem Header="🔍  1. Kiểm tra Email (Đơn lẻ / Hàng loạt)">
+                <Grid Margin="2,6,2,2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Khung nhập 1 hoặc nhiều Email -->
+                    <Border Grid.Row="0" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="TxtEmails" Grid.Column="0" FontSize="13.5" Padding="8,6"
+                                     Background="#1E293B" Foreground="White" CaretBrush="White"
+                                     BorderBrush="#475569" BorderThickness="1"
+                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                     Height="64" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0"
+                                     ToolTip="Nhập 1 email hoặc nhiều email (mỗi dòng 1 email, hoặc cách nhau bởi dấu phẩy / chấm phẩy)"/>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <Button x:Name="BtnCheckEmails" Content="QUÉT NGAY"
+                                        Style="{StaticResource PrimaryBtn}" Click="BtnCheckEmails_Click" MinWidth="145" Margin="0,0,0,6"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button x:Name="BtnLoadEmailFile" Content="📂 Nạp file"
+                                            Style="{StaticResource SecondaryBtn}" Click="BtnLoadEmailFile_Click" Margin="0,0,6,0"/>
+                                    <Button x:Name="BtnStopEmailScan" Content="⏹ Dừng"
+                                            Style="{StaticResource StopBtn}" Click="BtnStopEmailScan_Click" IsEnabled="False"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Thanh tiến trình quét -->
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ProgressBar x:Name="PbEmailProgress" Grid.Column="0" Height="10" Minimum="0" Maximum="100" Value="0"
+                                     Background="#0F172A" Foreground="#38BDF8" BorderBrush="#334155" Margin="0,0,12,0"/>
+                        <TextBlock x:Name="LblEmailProgress" Grid.Column="1" Text="0 / 0 email" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- BANNER CẢNH BÁO + NÚT XUẤT LOG -->
+                    <Border x:Name="BorderEmailAlert" Grid.Row="2" Background="#0F172A" BorderBrush="#334155"
+                            BorderThickness="2" CornerRadius="8" Padding="14,10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock x:Name="LblEmailAlertTitle" Text="SẴN SÀNG KIỂM TRA"
+                                           FontSize="15" FontWeight="Bold" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="LblEmailAlertSub" Text="Nhập 1 hoặc nhiều địa chỉ Email (mỗi dòng 1 email) hoặc bấm Nạp file .txt/.csv rồi nhấn Quét ngay."
+                                           FontSize="12.5" Foreground="#CBD5E1" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="BtnExportEmailTxt" Content="💾 Xuất Log (.TXT)"
+                                        Style="{StaticResource ExportBtn}" Click="BtnExportEmailTxt_Click" IsEnabled="False" Margin="0,0,6,0"/>
+                                <Button x:Name="BtnExportEmailCsv" Content="📊 Xuất Excel (.CSV)"
+                                        Style="{StaticResource SecondaryBtn}" Click="BtnExportEmailCsv_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- MASTER - DETAIL -->
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.35*" MinWidth="460"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1*" MinWidth="360"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="DgBreaches" Grid.Column="0" SelectionChanged="DgBreaches_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Email bị lộ" Binding="{Binding TargetEmail}" Width="1.2*"/>
+                                <DataGridTextColumn Header="Ứng dụng / Nguồn lộ" Binding="{Binding BreachName}" Width="1.2*"/>
+                                <DataGridTextColumn Header="Thời điểm lộ" Binding="{Binding BreachDate}" Width="0.85*"/>
+                                <DataGridTextColumn Header="Rủi ro Pass" Binding="{Binding PasswordRisk}" Width="0.9*"/>
+                                <DataGridTextColumn Header="Bản ghi" Binding="{Binding ExposedRecordsFormatted}" Width="0.8*"/>
+                                <DataGridTextColumn Header="Nguồn" Binding="{Binding ApiSource}" Width="0.75*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" Background="#334155" ResizeBehavior="PreviousAndNext"/>
+
+                        <Border Grid.Column="2" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="14">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="PanelDetail" Visibility="Collapsed">
+                                    <TextBlock x:Name="TxtDetailEmail" Text="email@example.com" FontSize="12.5" FontWeight="SemiBold" Foreground="#FBBF24"/>
+                                    <TextBlock x:Name="TxtDetailTitle" Text="Tên vụ rò rỉ" FontSize="18" FontWeight="Bold" Foreground="#F87171" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="TxtDetailDomain" Text="domain.com" FontSize="13" Foreground="#38BDF8" Margin="0,2,0,10"/>
+
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <Button Content="📋 Copy thông tin" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6" Click="BtnCopyDetail_Click"/>
+                                        <Button Content="🌐 Tra cứu thêm (Google)" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6" Click="BtnSearchGoogle_Click"/>
+                                    </WrapPanel>
+
+                                    <Border Background="#1E293B" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="125"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Thời điểm lộ:" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="TxtDetailDate" Grid.Row="0" Grid.Column="1" FontWeight="Bold" Foreground="#FBBF24" Margin="0,0,0,6" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Số bản ghi lộ:" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="TxtDetailRecords" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,6" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Rủi ro mật khẩu:" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="TxtDetailPwdRisk" Grid.Row="2" Grid.Column="1" FontWeight="Bold" Foreground="#F87171" Margin="0,0,0,6" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Lĩnh vực:" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="TxtDetailIndustry" Grid.Row="3" Grid.Column="1" Foreground="White" Margin="0,0,0,6" TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Dữ liệu bị lộ:" Foreground="#94A3B8"/>
+                                            <TextBlock x:Name="TxtDetailExposedData" Grid.Row="4" Grid.Column="1" Foreground="#FDE047" TextWrapping="Wrap"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <TextBlock Text="MÔ TẢ CHI TIẾT VỤ RÒ RỈ" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="TxtDetailDescription" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,14"/>
+
+                                    <Border Background="#172554" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="6" Padding="10">
+                                        <StackPanel>
+                                            <TextBlock Text="🛡️ HƯỚNG DẪN XỬ LÝ KHẨN CẤP" FontSize="12.5" FontWeight="Bold" Foreground="#60A5FA" Margin="0,0,0,6"/>
+                                            <TextBlock x:Name="TxtDetailGuide" FontSize="12.5" Foreground="#DBEAFE" TextWrapping="Wrap" LineHeight="19"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: KIỂM TRA MẬT KHẨU (ĐƠN LẺ & HÀNG LOẠT) -->
+            <TabItem Header="🔑  2. Kiểm tra Mật khẩu (Đơn lẻ / Hàng loạt)">
+                <Grid Margin="6,8,6,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Khung nhập nhiều mật khẩu (mỗi dòng 1 mật khẩu) -->
+                    <Border Grid.Row="0" Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="TxtPasswords" Grid.Column="0" FontSize="13.5" Padding="8,6"
+                                     Background="#1E293B" Foreground="White" CaretBrush="White"
+                                     BorderBrush="#475569" BorderThickness="1"
+                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                     Height="74" VerticalScrollBarVisibility="Auto" Margin="0,0,10,0"
+                                     ToolTip="Nhập 1 hoặc nhiều mật khẩu cần kiểm tra, mỗi dòng một mật khẩu"/>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <Button x:Name="BtnCheckPasswords" Content="KIỂM TRA NGAY"
+                                        Style="{StaticResource PrimaryBtn}" Click="BtnCheckPasswords_Click" MinWidth="155" Margin="0,0,0,6"/>
+                                <Button x:Name="BtnExportPwdLog" Content="💾 Xuất Log (.TXT)"
+                                        Style="{StaticResource ExportBtn}" Click="BtnExportPwdLog_Click" IsEnabled="False"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Grid.Row="1" FontSize="12" Foreground="#34D399" Margin="0,0,0,10" TextWrapping="Wrap"
+                               Text="🔒 Bảo mật tuyệt đối (k-Anonymity): Mỗi mật khẩu được băm SHA-1 ngay trên máy của bạn và chỉ gửi 5 ký tự đầu lên HIBP. Mật khẩu gốc không bao giờ gửi ra ngoài."/>
+
+                    <!-- KHUNG CẢNH BÁO TỔNG QUAN -->
+                    <Border x:Name="BorderPwdAlert" Grid.Row="2" Background="#0F172A" BorderBrush="#334155"
+                            BorderThickness="2" CornerRadius="8" Padding="14,10" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="LblPwdStatus" Text="SẴN SÀNG KIỂM TRA MẬT KHẨU"
+                                       FontSize="15" FontWeight="Bold" Foreground="#94A3B8" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="LblPwdAdvice" Text="Nhập 1 hoặc nhiều mật khẩu (mỗi dòng 1 mật khẩu) rồi bấm Kiểm tra ngay."
+                                       FontSize="12.5" Foreground="#CBD5E1" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- BẢNG KẾT QUẢ MẬT KHẨU -->
+                    <DataGrid x:Name="DgPasswords" Grid.Row="3">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mật khẩu kiểm tra" Binding="{Binding PasswordValue}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Trạng thái" Binding="{Binding StatusText}" Width="1.1*"/>
+                            <DataGridTextColumn Header="Số lần bị lộ" Binding="{Binding LeakCountFormatted}" Width="0.8*"/>
+                            <DataGridTextColumn Header="Khuyến nghị" Binding="{Binding Recommendation}" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- FOOTER -->
+        <TextBlock Grid.Row="2" Margin="0,10,0,0" FontSize="11.5" Foreground="#64748B" TextWrapping="Wrap" TextAlignment="Center"
+                   Text="Nguồn dữ liệu miễn phí: XposedOrNot (Breach Analytics API) • LeakCheck Public API • Have I Been Pwned (Pwned Passwords k-Anonymity). Công cụ phi thương mại, không lưu trữ dữ liệu người dùng."/>
+    </Grid>
+</Window>
